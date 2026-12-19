@@ -30,11 +30,11 @@ export default function Students() {
             <Button variant="outline" onClick={() => download('/students/export', 'hoc-vien.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
               {t('Xuất Excel')}
             </Button>
-            {can('student.manage') && <Button onClick={() => setForm(true)}>{t('+ Thêm học sinh')}</Button>}
+            {can('student.manage') && <Button data-tour="students-add" onClick={() => setForm(true)}>{t('+ Thêm học sinh')}</Button>}
           </div>
         }
       />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="students-filter" className="mb-3 flex flex-wrap gap-2">
         <Input className="w-72" placeholder={t('Tìm tên, mã, số điện thoại…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <Select className="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{t('Mọi trạng thái')}</option>
@@ -50,7 +50,7 @@ export default function Students() {
       ) : list.data.length === 0 ? (
         <Empty title={t('Chưa có học sinh')}>{t('Thêm học sinh tiềm năng khi phụ huynh hỏi thông tin, rồi ghi danh vào lớp khi đăng ký học.')}</Empty>
       ) : (
-        <Card>
+        <Card tour="students-list">
           <div className="divide-y divide-slate-100">
             {list.data.map((s) => (
               <button key={s.id} type="button" onClick={() => nav(`/students/${s.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">

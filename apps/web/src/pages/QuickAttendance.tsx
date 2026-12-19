@@ -25,7 +25,7 @@ export default function QuickAttendance() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title={t('Điểm danh nhanh')} subtitle={fmtDate(day)} />
-      <div className="mb-3 flex items-center gap-2">
+      <div data-tour="attendance-day" className="mb-3 flex items-center gap-2">
         <Button variant="outline" onClick={() => setDay(addDays(day, -1))} aria-label={t('Hôm trước')}>
           ‹
         </Button>
@@ -44,7 +44,7 @@ export default function QuickAttendance() {
       ) : list.data.length === 0 ? (
         <Empty title={t('Không có buổi học nào trong ngày')} />
       ) : (
-        <div className="space-y-3">
+        <div data-tour="attendance-list" className="space-y-3">
           {list.data.map((s) => (
             <Card key={s.id}>
               <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setOpen(open === s.id ? null : s.id)}>

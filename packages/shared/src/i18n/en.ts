@@ -991,4 +991,7 @@ export const EN: Record<string, string> = {
   'Học phí còn thiếu': 'Unpaid fees',
   'Phí giới thiệu gia sư đã thu': 'Tutor placement fees collected',
   'Phí giới thiệu gia sư chưa thu': 'Tutor placement fees outstanding',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };

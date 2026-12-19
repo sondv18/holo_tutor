@@ -34,7 +34,7 @@ export default function Classes() {
       <PageHeader title={t('Lớp học')} actions={
           can('class.manage') && (
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => setForm('group')}>{t('+ Mở lớp nhóm')}</Button>
+              <Button data-tour="classes-new" onClick={() => setForm('group')}>{t('+ Mở lớp nhóm')}</Button>
               <Button variant="outline" onClick={() => setForm('private')}>
                 {t('+ Lớp gia sư 1-1')}
               </Button>
@@ -42,7 +42,7 @@ export default function Classes() {
           )
         }
       />
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div data-tour="classes-filter" className="mb-3 flex flex-wrap gap-2">
         <Select className="w-40" value={kind} onChange={(e) => setKind(e.target.value as '' | ClassKind)}>
           <option value="">{t('Mọi loại lớp')}</option>
           {(['group', 'private'] as const).map((k) => (
@@ -73,7 +73,7 @@ export default function Classes() {
       {rows.length === 0 ? (
         <Empty title={t('Chưa có lớp nào')}>{t('Tạo môn học trong mục Môn học và phòng, rồi mở lớp và sinh lịch học.')}</Empty>
       ) : (
-        <Card>
+        <Card tour="classes-list">
           <div className="divide-y divide-slate-100">
             {rows.map((c) => (
               <button key={c.id} type="button" onClick={() => nav(`/classes/${c.id}`)} className="flex w-full flex-wrap items-center gap-3 py-2 text-left hover:bg-slate-50">

@@ -35,7 +35,7 @@ export default function Schedule() {
         title={t('Lịch học')}
         subtitle={`${fmtDate(from)} – ${fmtDate(to)}`}
         actions={
-          <div className="flex items-center gap-1">
+          <div data-tour="schedule-week" className="flex items-center gap-1">
             <Button variant="outline" size="sm" onClick={() => setFrom(addDays(from, -7))} aria-label={t('Tuần trước')}>
               <ChevronLeft size={16} />
             </Button>
@@ -49,7 +49,7 @@ export default function Schedule() {
         }
       />
       {manage && (
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div data-tour="schedule-filter" className="mb-3 flex flex-wrap items-center gap-2">
           <Select className="w-48" value={teacherId} onChange={(e) => setTeacherId(e.target.value)}>
             <option value="">{t('Mọi giáo viên')}</option>
             {cat.teachers.map((x) => (
@@ -75,7 +75,7 @@ export default function Schedule() {
       {!q.data ? (
         <Loading />
       ) : (
-        <div className="grid gap-2 md:grid-cols-7">
+        <div data-tour="schedule-grid" className="grid gap-2 md:grid-cols-7">
           {days.map((d) => {
             const list = q.data.filter((s) => s.day === d);
             return (
@@ -88,6 +88,7 @@ export default function Schedule() {
                     <button
                       key={s.id}
                       type="button"
+                      data-tour="schedule-session"
                       onClick={() => setOpen(s.id)}
                       className={cx(
                         'block w-full rounded-md border px-2 py-1 text-left text-xs',
