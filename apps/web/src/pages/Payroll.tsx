@@ -247,7 +247,7 @@ function ItemDialog({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">{t('Lương cứng khai trong hồ sơ ở màn Nhân viên, bảng tiền công tự chia theo số ngày của kỳ.')}</p>
+          <p className="mt-1.5 text-xs text-slate-500">{t('Lương cứng khai trong hồ sơ ở màn Giáo viên & gia sư, bảng tiền công tự chia theo số ngày của kỳ.')}</p>
         </Field>
         <Field label={t('Số tiền (đồng)')}>
           <Input type="number" min={0} step={1000} value={f.amount || ''} onChange={(e) => setF({ ...f, amount: Math.max(0, Number(e.target.value) || 0) })} />

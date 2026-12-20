@@ -36,7 +36,7 @@ export default function Staff() {
 
   return (
     <div>
-      <PageHeader title={t('Nhân sự')} actions={<Button data-tour="staff-add" onClick={() => setEdit('new')}>{t('+ Thêm nhân sự')}</Button>} />
+      <PageHeader title={t('Giáo viên & gia sư')} actions={<Button data-tour="staff-add" onClick={() => setEdit('new')}>{t('+ Thêm nhân sự')}</Button>} />
       <Card tour="staff-list">
         <p className="mb-3 text-sm text-slate-500">
           {t(

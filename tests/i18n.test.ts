@@ -41,4 +41,21 @@ describe('i18n', () => {
     }
     expect([...missing]).toEqual([]);
   });
+
+  it('câu nhắc tới một màn (màn X, mục X) dùng đúng tên mục trên menu', () => {
+    const web = path.resolve(__dirname, '../apps/web/src');
+    const layout = fs.readFileSync(path.join(web, 'components/Layout.tsx'), 'utf8');
+    const menu = [...layout.matchAll(/label: t\('([^']+)'\)/g)].map((m) => m[1]!.replace(' & ', ' và '));
+    const wrong: string[] = [];
+    for (const f of files(web)) {
+      if (f.includes(`${path.sep}onboarding${path.sep}`)) continue;
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/\bt\(\s*'((?:[^'\\]|\\.)*)'/g)) {
+        for (const r of m[1]!.matchAll(/\b(?:màn|mục) ((?:[A-ZĐ][^\s,.;:)]*)(?: (?:và|&|[a-zà-ỹ]+))*)/g)) {
+          const name = r[1]!.replace(' & ', ' và ');
+          if (!menu.some((x) => name === x || name.startsWith(x + ' '))) wrong.push(`${path.basename(f)}: ${r[0]}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
 });
