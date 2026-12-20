@@ -13,7 +13,7 @@
 //   node scripts/tour-e2e.ts
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
+import { chromium, type Browser, type BrowserContext, type Page, type Route } from 'playwright-core';
 import { FULL_JOURNEY, TOURS } from '../apps/web/src/onboarding/tours/index.ts';
 import { journeySegments, stepsForDevice, visibleTours } from '../apps/web/src/onboarding/registry.ts';
 
@@ -22,6 +22,9 @@ const SHOTS = process.env.TU_E2E_SHOTS ?? '';
 const accounts = [
   { user: process.env.TU_E2E_USER, pass: process.env.TU_E2E_PASS },
   { user: process.env.TU_E2E_USER2, pass: process.env.TU_E2E_PASS2 },
+  { user: process.env.TU_E2E_USER3, pass: process.env.TU_E2E_PASS3 },
+  { user: process.env.TU_E2E_USER4, pass: process.env.TU_E2E_PASS4 },
+  { user: process.env.TU_E2E_USER5, pass: process.env.TU_E2E_PASS5 },
 ].filter((a): a is { user: string; pass: string } => !!a.user && !!a.pass);
 if (!accounts.length) {
   console.error('Cần TU_E2E_USER và TU_E2E_PASS (tài khoản thử).');
@@ -284,6 +287,13 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
 
   // 3) ❓ ở màn giữa > "Từ màn này đến hết"
   const mid = segs[Math.min(ids.length - 1, Math.max(1, Math.floor(ids.length / 2)))]!;
+  // Dữ liệu màn tải chậm (máy yếu, mạng LAN): bước tùy chọn chưa vẽ lúc bấm ❓ không được làm lệch bộ đếm "Bước x/y"
+  const SLOW = /\/api\/v1\/(students|sessions|classes|staff|catalog|reports|attendance|fees)[^/]*$/;
+  const slow = async (route: Route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue().catch(() => undefined);
+  };
+  await page.route(SLOW, slow);
   await page.goto(BASE + (mid.routes?.[0] ?? '/dashboard'));
   const help = page.locator('[data-tour="onb-help"]:visible').first();
   await help.waitFor({ state: 'visible', timeout: 8000 }).catch(() => errors.push(`[${label}] không thấy nút ❓ trên ${mid.routes?.[0]}`));
@@ -295,6 +305,7 @@ async function runJourney(page: Page, label: string, viewer: { role: string; per
     await fromHere.click();
     await driveJourney(page, label, `tu-man-${mid.id}`, ids.slice(ids.indexOf(mid.id)), ids.length);
   }
+  await page.unroute(SLOW, slow);
 }
 
 const browser = await launch();

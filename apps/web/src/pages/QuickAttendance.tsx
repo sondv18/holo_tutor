@@ -39,31 +39,34 @@ export default function QuickAttendance() {
           </Button>
         )}
       </div>
-      {!list.data ? (
-        <Loading />
-      ) : list.data.length === 0 ? (
-        <Empty title={t('Không có buổi học nào trong ngày')} />
-      ) : (
-        <div data-tour="attendance-list" className="space-y-3">
-          {list.data.map((s) => (
-            <Card key={s.id}>
-              <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setOpen(open === s.id ? null : s.id)}>
-                <div className="text-lg font-semibold tabular">{minToHm(s.startMin)}</div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate font-medium">
-                    {s.classCode} · {s.className}
+      {/* Khung data-tour có sẵn từ lúc vào màn (kể cả khi dữ liệu đang tải) để bước hướng dẫn không bị bỏ */}
+      <div data-tour="attendance-list">
+        {!list.data ? (
+          <Loading />
+        ) : list.data.length === 0 ? (
+          <Empty title={t('Không có buổi học nào trong ngày')} />
+        ) : (
+          <div className="space-y-3">
+            {list.data.map((s) => (
+              <Card key={s.id}>
+                <button type="button" className="flex w-full items-center gap-3 text-left" onClick={() => setOpen(open === s.id ? null : s.id)}>
+                  <div className="text-lg font-semibold tabular">{minToHm(s.startMin)}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-medium">
+                      {s.classCode} · {s.className}
+                    </div>
+                    <div className="truncate text-xs text-slate-500">
+                      {s.roomName ?? ''} {s.teacherName ? `· ${s.teacherName}` : ''}
+                    </div>
                   </div>
-                  <div className="truncate text-xs text-slate-500">
-                    {s.roomName ?? ''} {s.teacherName ? `· ${s.teacherName}` : ''}
-                  </div>
-                </div>
-                {s.status === 'done' ? <Badge color="emerald">{t('Đã điểm danh {a}/{b}', { a: s.present, b: s.marked })}</Badge> : <Badge color="amber">{t('Chưa điểm danh')}</Badge>}
-              </button>
-              {open === s.id && <Roster id={s.id} />}
-            </Card>
-          ))}
-        </div>
-      )}
+                  {s.status === 'done' ? <Badge color="emerald">{t('Đã điểm danh {a}/{b}', { a: s.present, b: s.marked })}</Badge> : <Badge color="amber">{t('Chưa điểm danh')}</Badge>}
+                </button>
+                {open === s.id && <Roster id={s.id} />}
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

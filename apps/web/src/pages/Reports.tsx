@@ -34,7 +34,10 @@ export function ReportSection() {
         {p.from} → {p.to}
       </div>
       {!r ? (
-        <Loading />
+        // Khung data-tour có sẵn khi dữ liệu đang tải để bước hướng dẫn không bị bỏ
+        <div data-tour="reports-stats">
+          <Loading />
+        </div>
       ) : (
         <div className="space-y-4">
           <div data-tour="reports-stats" className="grid grid-cols-2 gap-3 md:grid-cols-4">
