@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Tutor")]
 [assembly: AssemblyProduct("HOLO Tutor")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly lop hoc them, gia su - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Tutor contributors - GPL-3.0-or-later")]
 
 namespace TutorHoloAI
