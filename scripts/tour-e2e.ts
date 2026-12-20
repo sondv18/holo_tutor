@@ -107,6 +107,24 @@ async function checkMenuApis(page: Page, label: string) {
       for (const c of cut) errors.push(`[${label}] lịch tuần: chữ bị cắt "${c.trim()}"`);
     }
   }
+  // Trang chi tiết (bản ghi) mở từ danh sách: lớp, học sinh
+  for (const [list, prefix] of [['/classes', '/classes/'], ['/students', '/students/']] as const) {
+    if (!links.includes(list)) continue;
+    await page.goto(BASE + list);
+    const href = await page.locator(`main a[href^="${prefix}"]`).first().getAttribute('href', { timeout: 6000 }).catch(() => null);
+    if (!href) continue;
+    bad.length = 0;
+    await page.goto(BASE + href);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    for (const b of bad) errors.push(`[${label}] trang ${prefix}…: API lỗi ${b}`);
+    // các thẻ trong trang chi tiết
+    for (const tab of await page.locator('main button[class*="-mb-px"]').all()) {
+      bad.length = 0;
+      await tab.click().catch(() => {});
+      await page.waitForLoadState('networkidle').catch(() => {});
+      for (const b of bad) errors.push(`[${label}] trang ${prefix}… thẻ "${((await tab.textContent()) ?? '').trim()}": API lỗi ${b}`);
+    }
+  }
   page.off('response', onResp);
   console.log(`  ${label} menu: ${links.join(' ')}: ${errors.length === before ? 'không có API lỗi' : `${errors.length - before} API lỗi`}`);
 }
