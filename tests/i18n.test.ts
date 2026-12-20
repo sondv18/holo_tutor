@@ -58,4 +58,14 @@ describe('i18n', () => {
     }
     expect(wrong).toEqual([]);
   });
+
+  it('không còn chữ của khuôn Center (học viên, khóa học, IELTS...) trong giao diện và bản tiếng Anh', () => {
+    const bad = /học viên|khóa học|Mã khóa|cùng khóa|kết thúc khóa|theo khóa|IELTS|trung tâm đào tạo|ngoại ngữ/i;
+    const found: string[] = [];
+    for (const f of files(path.resolve(__dirname, '../apps/web/src'))) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/\bt\(\s*'((?:[^'\\]|\\.)*)'/g)) if (bad.test(m[1]!)) found.push(m[1]!);
+    }
+    for (const k of Object.keys(EN)) if (bad.test(k)) found.push(k);
+    expect(found).toEqual([]);
+  });
 });

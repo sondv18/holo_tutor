@@ -221,7 +221,7 @@ export async function reportXlsx(ctx: AppContext, actor: Actor, from: string, to
     ],
     [1],
   );
-  sheet(wb, tr('Theo khóa'), range, [tr('Môn học'), tr('Ghi danh'), tr('Phải thu thuần')], r.byCourse.map((c) => [c.name, c.enrollments, c.charged]), [2]);
+  sheet(wb, tr('Theo môn'), range, [tr('Môn học'), tr('Ghi danh'), tr('Phải thu thuần')], r.byCourse.map((c) => [c.name, c.enrollments, c.charged]), [2]);
   sheet(
     wb,
     tr('Lớp'),

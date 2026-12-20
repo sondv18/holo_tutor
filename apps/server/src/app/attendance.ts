@@ -166,7 +166,7 @@ export function markAttendance(ctx: AppContext, actor: Actor, id: string, i: z.i
   return sessionDetail(ctx, actor, id);
 }
 
-/** Buổi vắng có phép chưa bù, cùng khóa với buổi đích (để xếp học bù). */
+/** Buổi vắng có phép chưa bù, cùng môn với buổi đích (để xếp học bù). */
 export function makeupCandidates(ctx: AppContext, actor: Actor, sessionId: string): { attendanceId: string; studentId: string; studentName: string; studentCode: string; from: string }[] {
   requirePerm(actor, 'class.manage');
   const s = loadSession(ctx, actor, sessionId);
@@ -185,7 +185,7 @@ export function makeupCandidates(ctx: AppContext, actor: Actor, sessionId: strin
     .map((r) => ({ attendanceId: r.id, studentId: r.student_id, studentName: r.name, studentCode: r.code, from: `${r.class_code} ${r.day} ${minToHm(r.start_min)}` }));
 }
 
-/** BR-14: xếp học bù một buổi vắng có phép vào buổi khác cùng khóa, mỗi buổi vắng bù một lần. */
+/** BR-14: xếp học bù một buổi vắng có phép vào buổi khác cùng môn, mỗi buổi vắng bù một lần. */
 export function addMakeup(ctx: AppContext, actor: Actor, sessionId: string, i: z.infer<typeof MakeupInput>): SessionDetailDto {
   requirePerm(actor, 'class.manage');
   ctx.db.tx(() => {

@@ -328,7 +328,7 @@ export interface EnrollmentDto {
 export const CHARGE_KINDS = ['course', 'month', 'session', 'adjust', 'credit'] as const;
 export type ChargeKind = (typeof CHARGE_KINDS)[number];
 export const CHARGE_KIND_LABELS: Record<ChargeKind, string> = {
-  course: 'Học phí khóa',
+  course: 'Học phí trọn khóa',
   month: 'Học phí tháng',
   session: 'Học phí buổi',
   adjust: 'Điều chỉnh',

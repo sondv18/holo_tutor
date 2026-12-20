@@ -49,7 +49,7 @@ export default function Dashboard() {
           <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-600">
             <li>{t('Mở Lịch học để xem các buổi trong tuần.')}</li>
             <li>{t('Đến giờ học: bấm vào buổi, điểm danh từng học sinh, ghi nội dung bài và bài tập.')}</li>
-            <li>{t('Học sinh vắng có phép được giáo vụ xếp học bù vào buổi khác cùng khóa.')}</li>
+            <li>{t('Học sinh vắng có phép được giáo vụ xếp học bù vào buổi khác cùng môn.')}</li>
           </ol>
         </Card>
       )}

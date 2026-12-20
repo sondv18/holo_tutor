@@ -10,7 +10,7 @@ Bảng `courses` là **môn học**; buổi học theo lịch tuần cố địn
 
 ## 1. Quy trình
 ```
-Tiếp nhận (học viên tiềm năng) → kiểm tra đầu vào (điểm, trình độ) → tư vấn khóa
+Tiếp nhận (học sinh tiềm năng) → kiểm tra đầu vào (điểm, trình độ) → tư vấn lớp
   → ghi danh vào lớp (chốt giá, giảm giá có lý do) → lập khoản phải thu → thu học phí (một hay nhiều lần)
   → học theo lịch: giáo viên điểm danh từng buổi, ghi nội dung / bài tập / nhận xét
   → vắng có phép: xếp học bù · bận dài: bảo lưu · đổi lớp: chuyển lớp · nghỉ hẳn: thôi học + hoàn phí
@@ -20,7 +20,7 @@ Tiếp nhận (học viên tiềm năng) → kiểm tra đầu vào (điểm, tr
 ## 2. Danh mục
 - **Chi nhánh** `branches`: tên, địa chỉ, đang dùng. Có ít nhất một chi nhánh (tạo sẵn khi thiết lập).
 - **Phòng** `rooms`: chi nhánh, tên, sức chứa, đang dùng.
-- **Khóa học** `courses`: mã, tên, trình độ, **số buổi**, **phút mỗi buổi**, **kiểu học phí** `fee_mode`
+- **Môn học** `courses`: mã, tên, trình độ, **số buổi**, **phút mỗi buổi**, **kiểu học phí** `fee_mode`
   (`course` trọn khóa · `month` theo tháng · `session` theo buổi), **đơn giá** (giá trọn khóa / giá tháng / giá
   một buổi), mô tả.
 - **Nhân sự** `staff` (giữ từ khuôn gốc): tên, SĐT, tài khoản gắn kèm, **là giáo viên**, **cách tính tiền
@@ -41,16 +41,16 @@ Tiếp nhận (học viên tiềm năng) → kiểm tra đầu vào (điểm, tr
 | BR-02 | Hai buổi chưa hủy **cùng giáo viên**, giờ giao nhau (kể cả khác chi nhánh) | Chặn `409 TEACHER_CONFLICT` |
 | BR-03 | Sinh lịch cho lớp | Theo mẫu tuần từ ngày khai giảng đến đủ số buổi, **bỏ ngày nghỉ lễ** (Cài đặt); một buổi trùng → không sinh buổi nào (tất cả hoặc không), trả danh sách trùng |
 | BR-04 | Đổi lịch một buổi (ngày, giờ, phòng, giáo viên) | Kiểm lại BR-01/02; bắt buộc lý do; lưu nhật ký giá trị cũ / mới; buổi đã dạy không đổi được |
-| BR-05 | Hủy buổi (giáo viên ốm, lễ…) | Bắt buộc lý do; không trừ buổi học viên, không tính tiền dạy; tùy chọn **thêm buổi bù cuối khóa** (kiểm trùng) |
+| BR-05 | Hủy buổi (giáo viên ốm, lễ…) | Bắt buộc lý do; không trừ buổi học sinh, không tính tiền dạy; tùy chọn **thêm buổi bù cuối khóa** (kiểm trùng) |
 | BR-06 | Trung tâm hủy lớp | Hủy mọi buổi chưa dạy; mọi ghi danh đang học / bảo lưu chuyển **thôi học, hoàn 100%** giá trị buổi còn lại (BR-17) |
 
-## 4. Học viên & ghi danh
-- **Học viên** `students`: mã `HVnnnnn`, họ tên, ngày sinh, SĐT, email, trường / nơi làm, **phụ huynh** (tên,
+## 4. Học sinh & ghi danh
+- **Học sinh** `students`: mã `HSnnnnn`, họ tên, ngày sinh, SĐT, email, trường / nơi làm, **phụ huynh** (tên,
   quan hệ, SĐT), chi nhánh, nguồn biết đến, trạng thái `lead` tiềm năng / `active` đang học / `inactive`,
-  ghi chú. Tìm kiếm không dấu theo tên, mã, SĐT học viên và SĐT phụ huynh.
+  ghi chú. Tìm kiếm không dấu theo tên, mã, SĐT học sinh và SĐT phụ huynh.
 - **Kiểm tra & kết quả** `student_tests`: ngày, loại (`placement` đầu vào / `quiz` / `midterm` / `final`),
   lớp (nếu có), điểm / thang điểm, trình độ xếp, nhận xét.
-- **Ghi danh** `enrollments`: học viên, lớp, mã `GDyyMMnnnn`, kiểu học phí + đơn giá **chốt**, **số buổi**
+- **Ghi danh** `enrollments`: học sinh, lớp, mã `GDyyMMnnnn`, kiểu học phí + đơn giá **chốt**, **số buổi**
   mua (trọn khóa / gói buổi), giảm giá + lý do, ngày bắt đầu / kết thúc, trạng thái `active` / `reserved`
   bảo lưu / `transferred` đã chuyển / `withdrawn` thôi học / `completed` hoàn thành, liên kết ghi danh
   nguồn / đích khi chuyển lớp, `client_key`.
@@ -61,18 +61,18 @@ Tiếp nhận (học viên tiềm năng) → kiểm tra đầu vào (điểm, tr
 | BR-08 | Ghi danh trùng: đã có ghi danh đang học / bảo lưu ở lớp đó | Chặn `409 ALREADY_ENROLLED` |
 | BR-09 | Gửi lại yêu cầu ghi danh / phiếu thu (mất mạng, bấm hai lần) | Cùng `client_key` → trả lại bản ghi đã tạo, không tạo thêm |
 | BR-10 | Ghi danh lớp **trọn khóa** khi lớp đã học một phần | Số buổi mặc định = số buổi chưa dạy còn lại; học phí = giá khóa × số buổi ÷ tổng buổi (làm tròn đồng) |
-| BR-11 | Học viên tiềm năng ghi danh | Tự chuyển trạng thái `active`; hết ghi danh đang học → không tự đổi |
+| BR-11 | Học sinh tiềm năng ghi danh | Tự chuyển trạng thái `active`; hết ghi danh đang học → không tự đổi |
 
 ## 5. Điểm danh, trừ buổi, học bù
-- `attendance`: buổi, ghi danh, học viên, trạng thái `present` có mặt / `late` muộn / `excused` vắng có phép /
+- `attendance`: buổi, ghi danh, học sinh, trạng thái `present` có mặt / `late` muộn / `excused` vắng có phép /
   `absent` vắng không phép, nhận xét, **buổi vắng được bù** (`makeup_of`), người / giờ điểm danh.
 
 | Mã | Tình huống | Xử lý |
 |---|---|---|
-| BR-12 | Điểm danh lại một buổi | Mỗi (buổi, học viên) **một dòng**: lần sau cập nhật, không thêm dòng; buổi chuyển `done`, chốt tiền dạy |
+| BR-12 | Điểm danh lại một buổi | Mỗi (buổi, học sinh) **một dòng**: lần sau cập nhật, không thêm dòng; buổi chuyển `done`, chốt tiền dạy |
 | BR-13 | Trừ buổi | `present`, `late`, `absent` **tính là đã dùng buổi**; `excused` không trừ (Cài đặt *Vắng không phép vẫn trừ buổi*, mặc định bật; tắt thì `absent` cũng không trừ) |
-| BR-14 | Học bù | Chỉ buổi `excused` (hoặc buổi bị hủy riêng học viên) được bù; xếp vào buổi khác **cùng khóa** (lớp khác hay buổi bù riêng); mỗi buổi vắng bù **một lần**; buổi bù có mặt thì trừ buổi như bình thường |
-| BR-15 | Học viên bảo lưu / đã chuyển / thôi học | Không có trong danh sách điểm danh các buổi trong thời gian đó |
+| BR-14 | Học bù | Chỉ buổi `excused` (hoặc buổi bị hủy riêng học sinh) được bù; xếp vào buổi khác **cùng môn** (lớp khác hay buổi bù riêng); mỗi buổi vắng bù **một lần**; buổi bù có mặt thì trừ buổi như bình thường |
+| BR-15 | Học sinh bảo lưu / đã chuyển / thôi học | Không có trong danh sách điểm danh các buổi trong thời gian đó |
 | BR-16 | Gói buổi đã hết (kiểu `session`) mà vẫn học | Vẫn điểm danh được; mỗi buổi dùng vượt gói **tự lập khoản phải thu** một buổi (đơn giá chốt); sửa thành `excused` thì hủy khoản đó |
 
 ## 6. Bảo lưu, chuyển lớp, thôi học, hoàn phí
@@ -84,15 +84,15 @@ Số buổi còn lại = số buổi mua − số buổi đã dùng (BR-13).
 | BR-17 | Thôi học | Ghi có = giá trị buổi còn lại × **tỷ lệ hoàn** (Cài đặt, mặc định 100%; lớp bị hủy luôn 100%) bằng một **khoản điều chỉnh âm** liên kết ghi danh; kiểu tháng: ghi có phần buổi chưa học của các tháng đã lập phí |
 | BR-18 | Bảo lưu | Bắt buộc lý do, từ ngày – đến ngày; giữ nguyên số buổi còn lại; không lập học phí tháng cho các buổi trong thời gian bảo lưu; **học lại** → `active` |
 | BR-19 | Chuyển lớp | Ghi danh cũ `transferred`; ghi danh mới nhận **số buổi còn lại**; ghi có giá trị còn lại lớp cũ, lập phải thu số buổi đó theo giá lớp mới → chênh lệch thành công nợ hoặc tiền thừa; hai ghi danh liên kết; lớp mới kiểm BR-07/08 |
-| BR-20 | Hoàn tiền mặt / chuyển khoản | Chỉ khi học viên đang **dư** (đã thu > phải thu); không vượt số dư; cần quyền `fee.refund` + lý do; là phiếu chi liên kết, không xóa phiếu thu cũ |
+| BR-20 | Hoàn tiền mặt / chuyển khoản | Chỉ khi học sinh đang **dư** (đã thu > phải thu); không vượt số dư; cần quyền `fee.refund` + lý do; là phiếu chi liên kết, không xóa phiếu thu cũ |
 
 ## 7. Học phí & công nợ
-- **Khoản phải thu** `fee_charges`: học viên, ghi danh, loại (`course` / `month` / `session` / `adjust` điều
+- **Khoản phải thu** `fee_charges`: học sinh, ghi danh, loại (`course` / `month` / `session` / `adjust` điều
   chỉnh / `credit` ghi có thôi học / chuyển lớp), kỳ `YYYY-MM` (học phí tháng), số buổi, số tiền, giảm giá + lý do,
   thành tiền, liên kết chứng từ gốc, trạng thái `open` / `void` (+ người, giờ, lý do hủy).
-- **Phiếu thu / phiếu hoàn** `fee_payments`: mã `PTyyMMddnnn` / `PCyyMMddnnn`, học viên, loại `receipt` / `refund`,
+- **Phiếu thu / phiếu hoàn** `fee_payments`: mã `PTyyMMddnnn` / `PCyyMMddnnn`, học sinh, loại `receipt` / `refund`,
   ngày, hình thức (`cash` / `transfer` / `card`), số tiền, ghi chú, `client_key`, trạng thái `done` / `void`.
-- **Công nợ học viên** = Σ khoản phải thu `open` − Σ phiếu thu `done` + Σ phiếu hoàn `done`. Dương: còn nợ; âm: dư.
+- **Công nợ học sinh** = Σ khoản phải thu `open` − Σ phiếu thu `done` + Σ phiếu hoàn `done`. Dương: còn nợ; âm: dư.
 
 | Mã | Tình huống | Xử lý |
 |---|---|---|
@@ -118,7 +118,7 @@ Bảng tiền công = tiền dạy + lương cứng (chia theo ngày) + thưởn
 | Xem lịch, lớp | ✓ | ✓ | ✓ | ✓ | của mình |
 | Lớp, lịch, đổi / hủy buổi (`class.manage`) | ✓ | ✓ | ✓ | | |
 | Điểm danh (`attendance.mark`) | ✓ | ✓ | ✓ | | buổi của mình |
-| Học viên, kiểm tra (`student.manage`) | ✓ | ✓ | ✓ | xem | |
+| Học sinh, kiểm tra (`student.manage`) | ✓ | ✓ | ✓ | xem | |
 | Ghi danh, bảo lưu, chuyển lớp (`enroll.manage`) | ✓ | ✓ | ✓ | | |
 | Thôi học + hoàn phí (`enroll.withdraw`) | ✓ | ✓ | | | |
 | Xem / thu học phí (`fee.view`, `fee.collect`) | ✓ | ✓ | ✓ | ✓ | |
@@ -132,19 +132,19 @@ Bảng tiền công = tiền dạy + lương cứng (chia theo ngày) + thưởn
 | Mã | Tình huống | Xử lý |
 |---|---|---|
 | BR-30 | Giáo viên điểm danh buổi không phải của mình | `403` |
-| BR-31 | Tài khoản gắn chi nhánh | Chỉ thấy / thao tác lớp, phòng, buổi, học viên của chi nhánh đó; tài khoản không gắn chi nhánh thấy tất cả |
+| BR-31 | Tài khoản gắn chi nhánh | Chỉ thấy / thao tác lớp, phòng, buổi, học sinh của chi nhánh đó; tài khoản không gắn chi nhánh thấy tất cả |
 | BR-32 | Sửa, hủy, giảm giá, hoàn, đổi lịch, mở chốt | Ghi nhật ký `audit_log`: người, thời điểm, lý do, giá trị cũ / mới; chủ / quản lý xem và lọc được |
 
 ## 10. Quỹ, đối soát, sao lưu, xuất Excel
 - Sổ quỹ ngày (giữ từ khuôn): tồn đầu + thu học phí tiền mặt − hoàn tiền mặt + thu khác − chi = tồn dự kiến;
   **kiểm két** ghi số đếm được, chênh lệch, ghi chú (BR-33). Ngày đã kiểm két khóa hủy phiếu thu (BR-25).
-- Xuất Excel: danh sách học viên, công nợ, báo cáo, bảng tiền công.
+- Xuất Excel: danh sách học sinh, công nợ, báo cáo, bảng tiền công.
 - Sao lưu: tự động hằng ngày, trước nâng cấp, khi thoát; chủ bấm **Sao lưu ngay** trong Cài đặt.
 
 ## 11. Báo cáo (theo khoảng ngày)
-Tuyển sinh (ghi danh mới, học viên mới), sĩ số từng lớp, **chuyên cần** (tỷ lệ có mặt + muộn trên số lượt
-điểm danh), **tỷ lệ tái đăng ký** (học viên có ghi danh kết thúc trong kỳ và đã có ghi danh mới sau đó),
-doanh thu theo khóa (phải thu thuần), thực thu theo hình thức, công nợ hiện tại, buổi dạy và tiền dạy theo
+Tuyển sinh (ghi danh mới, học sinh mới), sĩ số từng lớp, **chuyên cần** (tỷ lệ có mặt + muộn trên số lượt
+điểm danh), **tỷ lệ tái đăng ký** (học sinh có ghi danh kết thúc trong kỳ và đã có ghi danh mới sau đó),
+doanh thu theo môn (phải thu thuần), thực thu theo hình thức, công nợ hiện tại, buổi dạy và tiền dạy theo
 giáo viên, thu chi.
 
 ## 12. Dữ liệu (tóm tắt bảng)

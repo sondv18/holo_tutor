@@ -125,7 +125,7 @@ const en: Record<string, string> = {
     'Click a session: mark each student present, late, excused or unexcused, log the lesson and homework, then "Save attendance". Remaining sessions update automatically.',
   'Lịch trong tuần': 'This week\'s schedule',
   'Buổi xanh lá đã điểm danh, buổi màu chủ đạo chưa dạy, buổi đỏ đã hủy. Học sinh vắng có phép được xếp học bù vào buổi của lớp khác cùng khóa.':
-    'Green sessions are done, accent-colored ones are upcoming, red ones are cancelled. Students with an excused absence can make it up in another class of the same course.',
+    'Green sessions are done, accent-colored ones are upcoming, red ones are cancelled. Students with an excused absence can make it up in another class of the same subject.',
   // Tour: Học phí
   'Học phí và công nợ': 'Tuition and balances',
   'Học phí': 'Tuition',

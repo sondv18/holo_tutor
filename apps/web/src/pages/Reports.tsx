@@ -45,7 +45,7 @@ export function ReportSection() {
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Tile label={t('Phải thu thuần')} value={fmtVnd(r.charged)} sub={r.discount ? t('đã trừ giảm giá {n}', { n: fmtVnd(r.discount) }) : undefined} />
-            <Tile label={t('Tái đăng ký')} value={`${r.renewal.rate}%`} sub={t('{a}/{b} học sinh kết thúc khóa', { a: r.renewal.renewed, b: r.renewal.ended })} />
+            <Tile label={t('Tái đăng ký')} value={`${r.renewal.rate}%`} sub={t('{a}/{b} học sinh học hết lớp', { a: r.renewal.renewed, b: r.renewal.ended })} />
             <Tile label={t('Chuyển lớp')} value={fmtNum(r.transfers)} />
             <Tile label={t('Thôi học')} value={fmtNum(r.withdrawals)} />
           </div>

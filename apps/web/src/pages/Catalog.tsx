@@ -123,7 +123,7 @@ function CourseForm({ v, onClose }: { v: CourseDto | null; onClose: () => void }
   const save = async () => (await run(() => (v ? api.put(`/courses/${v.id}`, f) : api.post('/courses', f)), t('Đã lưu môn học'))) && onClose();
   return (
     <Dialog title={v ? t('Sửa môn học') : t('Thêm môn học')} busy={busy} onClose={onClose} onSave={() => void save()}>
-      <Field label={t('Mã khóa')}>
+      <Field label={t('Mã môn')}>
         <Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} placeholder="TOAN" />
       </Field>
       <Field label={t('Trình độ')}>
