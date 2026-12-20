@@ -129,6 +129,15 @@ describe('lớp gia sư 1-1', () => {
 });
 
 describe('phí giới thiệu gia sư', () => {
+  it('BR-36 báo cáo tính phí giới thiệu theo ngày giờ trung tâm (lập lúc 6:30 sáng giờ VN vẫn thuộc hôm đó)', async () => {
+    const c = await privateClass('GS0');
+    const a = await student('Sớm');
+    clock = Date.parse('2026-12-14T23:30:00Z'); // 06:30 ngày 15/12 giờ Việt Nam
+    expect((await enroll(a.id, c.id)).statusCode).toBe(200);
+    expect(await referrals(c.id)).toHaveLength(1);
+    expect((await owner.ok('GET', '/reports?from=2026-12-15&to=2026-12-15')).referral.count).toBe(1);
+    expect((await owner.ok('GET', '/reports?from=2026-12-14&to=2026-12-14')).referral.count).toBe(0);
+  });
   it('BR-36 tự lập % học phí tháng đầu khi có học sinh học chính thức, không lập trùng', async () => {
     const c = await privateClass('GS1');
     expect(await referrals(c.id)).toHaveLength(0);

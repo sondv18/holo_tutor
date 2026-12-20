@@ -6,7 +6,7 @@ import type { Actor, AppContext } from '../core/context.ts';
 import type { Row } from '../db/database.ts';
 import { requirePerm } from './perm.ts';
 import { payroll } from './payroll.ts';
-import { getShop } from './shop.ts';
+import { getShop, shopDay } from './shop.ts';
 import { listDebts } from './fees.ts';
 import { listStudents } from './students.ts';
 
@@ -134,19 +134,20 @@ export function report(ctx: AppContext, actor: Actor, from: string, to: string):
     br,
     br,
   ).map((r) => ({ studentId: r.id as string, code: r.code as string, name: r.name as string, studied: r.studied as number, excused: r.excused as number, absent: r.absent as number, balance: balances.get(r.id) ?? 0 }));
-  const ref = one(
-    `SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN f.status = 'paid' THEN f.amount ELSE 0 END),0) AS paid, COALESCE(SUM(CASE WHEN f.status = 'open' THEN f.amount ELSE 0 END),0) AS open
-     FROM referral_fees f JOIN classes c ON c.id = f.class_id WHERE f.status <> 'void' AND date(f.created_at / 1000, 'unixepoch') >= ? AND date(f.created_at / 1000, 'unixepoch') <= ? AND ${inBranch}`,
-    from,
-    to,
-    br,
-    br,
-  );
+  // Phí giới thiệu lập trong kỳ: ngày theo múi giờ trung tâm (không dùng date(..., 'unixepoch') là ngày UTC)
+  const ref = { n: 0, paid: 0, open: 0 };
+  for (const r of all(`SELECT f.amount, f.status, f.created_at FROM referral_fees f JOIN classes c ON c.id = f.class_id WHERE f.status <> 'void' AND ${inBranch}`, br, br)) {
+    const d = shopDay(ctx, r.created_at as number);
+    if (d < from || d > to) continue;
+    ref.n++;
+    if (r.status === 'paid') ref.paid += r.amount as number;
+    else if (r.status === 'open') ref.open += r.amount as number;
+  }
   return {
     from,
     to,
     students: studentRows,
-    referral: { count: ref.n as number, paid: ref.paid as number, open: ref.open as number },
+    referral: { count: ref.n, paid: ref.paid, open: ref.open },
     newEnrollments: enr,
     newStudents,
     transfers: ended('transferred'),
