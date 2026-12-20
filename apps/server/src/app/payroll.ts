@@ -16,7 +16,7 @@ import {
 } from '@tutor/shared';
 import type { Actor, AppContext } from '../core/context.ts';
 import type { Row } from '../db/database.ts';
-import { conflict, forbidden, notFound } from '../core/errors.ts';
+import { conflict, notFound } from '../core/errors.ts';
 import { uuidv7 } from '../core/ids.ts';
 import { requirePerm } from './perm.ts';
 import { shopDay } from './shop.ts';
@@ -201,8 +201,8 @@ export function payroll(ctx: AppContext, actor: Actor, from: string, to: string)
   let staffFilter: string | null = null;
   if (!all) {
     const me = ctx.db.get<Row>('SELECT id FROM staff WHERE user_id = ?', actor.userId);
-    if (!me) throw forbidden('Tài khoản chưa gắn với nhân sự nào nên chưa có tiền công');
-    staffFilter = me.id as string;
+    // Tài khoản chưa gắn nhân sự (vd. thu ngân): bảng rỗng, không trả 403 (màn Tiền công luôn có trên menu)
+    staffFilter = me ? (me.id as string) : '-';
   }
   const staff = ctx.db.all<Row>('SELECT id, name, active FROM staff ORDER BY active DESC, sort, name COLLATE NOCASE');
   const rows = new Map<string, PayrollRowDto>();

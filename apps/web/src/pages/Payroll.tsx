@@ -91,6 +91,10 @@ export default function Payroll() {
         </Card>
       ) : !d ? (
         <Loading />
+      ) : !all && d.rows.length === 0 ? (
+        <Card>
+          <Empty title={t('Tài khoản chưa gắn với nhân sự nào nên chưa có tiền công')} />
+        </Card>
       ) : (
         <>
           {d.closed.map((c) => (

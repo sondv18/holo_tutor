@@ -50,6 +50,13 @@ describe('API', () => {
     expect((await owner.req('POST', '/users', { username: 'x1', fullName: 'X', role: 'owner', password: 'matkhau123' })).statusCode).toBe(422);
     expect((await owner.req('POST', '/users', { username: 'quanly', fullName: 'Trùng', role: 'cashier', password: 'matkhau123' })).statusCode).toBe(409);
 
+    // Thu ngân chưa gắn nhân sự mở màn Tiền công (luôn có trên menu): bảng rỗng, không 403
+    const tn = new Client(t.app);
+    await tn.login('thungan', 'matkhau123');
+    const pr = await tn.req('GET', '/payroll?from=2026-12-01&to=2026-12-31');
+    expect(pr.statusCode).toBe(200);
+    expect(pr.json().rows).toEqual([]);
+
     const ql = new Client(t.app);
     const me = await ql.login('quanly', 'matkhau123');
     expect(me.permissions).toContain('fee.refund');

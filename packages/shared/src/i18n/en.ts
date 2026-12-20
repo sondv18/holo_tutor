@@ -189,6 +189,7 @@ export const EN: Record<string, string> = {
   'Không có thay đổi nào trong ngày.': 'No changes on this day.',
   'Giờ': 'Time',
   'Phút': 'Minute',
+  'Tài khoản chưa gắn với nhân sự nào nên chưa có tiền công': 'This account is not linked to a staff member, so it has no pay',
   'Việc': 'Action',
   'Phiếu': 'Ticket',
   'Người làm': 'By',
