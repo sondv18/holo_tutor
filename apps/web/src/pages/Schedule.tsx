@@ -98,7 +98,8 @@ export default function Schedule() {
                       <div className="font-semibold">
                         {minToHm(s.startMin)}–{minToHm(s.endMin)} {s.classCode}
                       </div>
-                      <div className="truncate text-slate-600">
+                      {/* Cột ngày hẹp: xuống dòng thay vì cắt tên giáo viên */}
+                      <div className="break-words text-slate-600">
                         {s.roomName ?? t('Chưa xếp phòng')} · {s.teacherName ?? t('Chưa có giáo viên')}
                       </div>
                       <div className="text-slate-500">

@@ -97,6 +97,12 @@ async function checkMenuApis(page: Page, label: string) {
     await page.goto(BASE + l);
     await page.waitForLoadState('networkidle').catch(() => {});
     for (const b of bad) errors.push(`[${label}] menu ${l}: API lỗi ${b}`);
+    if (l === '/schedule') {
+      // Ô buổi học trong lịch tuần: chữ không bị cắt (tên giáo viên, phòng)
+      await page.locator('[data-tour="schedule-session"]').first().waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+      const cut = await page.$$eval('[data-tour="schedule-session"] div', (ds) => ds.filter((d) => d.scrollWidth > d.clientWidth + 1).map((d) => d.textContent ?? ''));
+      for (const c of cut) errors.push(`[${label}] lịch tuần: chữ bị cắt "${c.trim()}"`);
+    }
   }
   page.off('response', onResp);
   console.log(`  ${label} menu: ${links.join(' ')}: ${errors.length === before ? 'không có API lỗi' : `${errors.length - before} API lỗi`}`);
