@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { X } from 'lucide-react';
 import { t } from '../lib/i18n.ts';
+import { HOUR_OPTIONS, joinHHMM, minuteOptions, splitHHMM } from '../lib/time24.ts';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -47,6 +48,31 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
   return <textarea ref={ref} className={cx('px-3 py-2 leading-relaxed', FIELD, className)} {...rest} />;
 });
+
+/** Ô chọn giờ 24h (giờ + phút), giá trị "HH:MM". Không dùng <input type="time"> vì trình duyệt tiếng Việt hiện kiểu 12 giờ (SA / CH). */
+export function TimeInput({ value, onChange, step = 5, disabled, className, compact }: { value: string; onChange: (v: string) => void; step?: number; disabled?: boolean; className?: string; compact?: boolean }) {
+  const { h, m } = splitHHMM(value);
+  const sel = cx(compact ? 'h-8' : 'h-10', 'min-w-0 flex-1 px-2 tabular', FIELD);
+  return (
+    <div className={cx('flex items-center gap-1', className)}>
+      <select aria-label={t('Giờ')} className={sel} disabled={disabled} value={HOUR_OPTIONS[h]} onChange={(e) => onChange(joinHHMM(Number(e.target.value), m))}>
+        {HOUR_OPTIONS.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <span className="text-slate-500">:</span>
+      <select aria-label={t('Phút')} className={sel} disabled={disabled} value={String(m).padStart(2, '0')} onChange={(e) => onChange(joinHHMM(h, Number(e.target.value)))}>
+        {minuteOptions(step, m).map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
 
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (

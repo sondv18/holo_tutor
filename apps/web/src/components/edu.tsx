@@ -46,7 +46,7 @@ import { fmtDate, fmtVnd, todayIso } from '../lib/format.ts';
 import { newKey } from '../lib/live.ts';
 import { printUrl } from '../lib/print.ts';
 import { toast, useApp } from '../lib/store.ts';
-import { Badge, Button, Field, Input, Loading, Modal, Select, Textarea, cx } from './ui.tsx';
+import { Badge, Button, Field, Input, Loading, Modal, Select, Textarea, TimeInput, cx } from './ui.tsx';
 import { QrImage } from './QrImage.tsx';
 import { CopyButton, MessageDialog, useShopName } from './tutor.tsx';
 
@@ -318,7 +318,7 @@ function SessionEdit({ s, onClose }: { s: SessionDetailDto; onClose: () => void 
           <Input type="date" value={f.day} onChange={(e) => setF({ ...f, day: e.target.value })} />
         </Field>
         <Field label={t('Giờ bắt đầu')}>
-          <Input type="time" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} />
+          <TimeInput value={f.start} onChange={(v) => setF({ ...f, start: v })} />
         </Field>
         <Field label={t('Số phút')}>
           <Input type="number" value={f.minutes} onChange={(e) => setF({ ...f, minutes: Number(e.target.value) })} />
@@ -623,7 +623,7 @@ export function ClassForm({ c, onClose, onSaved, initialKind }: { c: ClassDto | 
                     </option>
                   ))}
                 </Select>
-                <Input className="h-8 w-28" type="time" value={p.start} onChange={(e) => setP(i, { start: e.target.value })} />
+                <TimeInput compact className="w-32" value={p.start} onChange={(v) => setP(i, { start: v })} />
                 <Button size="xs" variant="ghost" onClick={() => setF({ ...f, pattern: f.pattern.filter((_, j) => j !== i) })} aria-label={t('Xóa')}>
                   ✕
                 </Button>

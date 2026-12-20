@@ -8,7 +8,7 @@ import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
 import { fmtDate, fmtVnd, todayIso } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
-import { Badge, Button, Card, Field, Input, Loading, Modal, PageHeader, Select, Tabs } from '../components/ui.tsx';
+import { Badge, Button, Card, Field, Input, Loading, Modal, PageHeader, Select, Tabs, TimeInput } from '../components/ui.tsx';
 import { ReferralTable } from '../components/tutor.tsx';
 import { CLASS_COLORS, CLASS_STATUS_LABELS, ClassForm, EnrollDialog, EnrollmentRow, ReasonDialog, SessionModal, WEEKDAYS, useAct, useCatalog } from '../components/edu.tsx';
 
@@ -232,7 +232,7 @@ function AddSession({ c, onClose }: { c: ClassDto; onClose: () => void }) {
           <Input type="date" value={f.day} onChange={(e) => setF({ ...f, day: e.target.value })} />
         </Field>
         <Field label={t('Giờ bắt đầu')}>
-          <Input type="time" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} />
+          <TimeInput value={f.start} onChange={(v) => setF({ ...f, start: v })} />
         </Field>
         <Field label={t('Số phút')}>
           <Input type="number" value={f.minutes} onChange={(e) => setF({ ...f, minutes: Number(e.target.value) })} />
