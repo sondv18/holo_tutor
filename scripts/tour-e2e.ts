@@ -4,6 +4,7 @@
 //  2) Chạy thật từng tour qua giao diện (trang Hướng dẫn > Xem, bấm Tiếp tới hết) và chụp ảnh từng bước.
 //  3) Hành trình liền mạch: chạy trọn từ đầu (trang Hướng dẫn > Xem toàn bộ), kiểm tra thứ tự màn, nút "Tiếp: <màn> →",
 //     "Trước" quay về màn trước; dừng giữa chừng rồi "Tiếp tục từ chỗ dừng"; bấm ❓ > "Từ màn này đến hết" ở màn giữa.
+//  4) Quyền menu = quyền máy chủ: mở mọi mục menu tài khoản thấy được, không API nào trả 4xx/5xx.
 // Chạy trên máy tính (1366x800) và điện thoại (390x844). Chỉ đọc, không ghi gì vào dữ liệu.
 //
 // Cách chạy (Node 26 chạy thẳng file .ts):
@@ -78,6 +79,27 @@ async function quietOnboarding(ctx: BrowserContext, storeId: string, userId: str
     },
     [key],
   );
+}
+
+/** Quyền menu = quyền máy chủ: mở mọi mục menu tài khoản thấy được, báo lỗi nếu API nào trả 4xx/5xx (vd. màn hiện ra mà không đọc được dữ liệu). */
+async function checkMenuApis(page: Page, label: string) {
+  const bad: string[] = [];
+  const onResp = (r: { url(): string; status(): number }) => {
+    if (r.url().includes('/api/') && r.status() >= 400) bad.push(`${r.status()} ${r.url().replace(BASE, '')}`);
+  };
+  const before = errors.length;
+  page.on('response', onResp);
+  await page.goto(BASE + '/dashboard');
+  await page.locator('nav a[href]').first().waitFor({ state: 'attached', timeout: 8000 });
+  const links = [...new Set(await page.$$eval('nav a[href]', (as) => as.map((a) => a.getAttribute('href') ?? '')))].filter((h) => h.startsWith('/'));
+  for (const l of links) {
+    bad.length = 0;
+    await page.goto(BASE + l);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    for (const b of bad) errors.push(`[${label}] menu ${l}: API lỗi ${b}`);
+  }
+  page.off('response', onResp);
+  console.log(`  ${label} menu: ${links.join(' ')}: ${errors.length === before ? 'không có API lỗi' : `${errors.length - before} API lỗi`}`);
 }
 
 async function checkSelectors(page: Page, label: string, viewer: { role: string; permissions: string[] }, desktop: boolean) {
@@ -281,6 +303,7 @@ try {
       page.on('pageerror', (e) => errors.push(`[${acc.user}-${vp.name}] lỗi trang: ${e.message}`));
       const label = `${me.role}-${vp.name}`;
       console.log(`Kiểm tra ${label}`);
+      if (vp.desktop) await checkMenuApis(page, label);
       await checkSelectors(page, label, me, vp.desktop);
       await runTours(page, label, me);
       await runJourney(page, label, me, vp.desktop);

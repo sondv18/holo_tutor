@@ -57,6 +57,14 @@ describe('API', () => {
     // Quản lý không sửa thông tin trung tâm, không quản lý tài khoản
     expect((await ql.req('PUT', '/shop', { name: 'X' })).statusCode).toBe(403);
     expect((await ql.req('GET', '/users')).statusCode).toBe(403);
+    // Quản lý sửa hồ sơ nhân sự (màn Nhân sự) không gỡ, không đổi tài khoản đăng nhập đang gắn
+    const gvUser = (await owner.ok('GET', '/users')).find((u: { username: string }) => u.username === 'gvan');
+    const st = await owner.ok('POST', '/staff', { name: 'Cô Vân', phone: '', userId: gvUser.id, sort: 0, active: true, isTeacher: true, payKind: 'session', payRate: 0 });
+    const edited = await ql.ok('PUT', `/staff/${st.id}`, { name: 'Cô Vân (sửa)', phone: '0900000000', userId: null, sort: 0, active: true, isTeacher: true, payKind: 'session', payRate: 0 });
+    expect(edited.userId).toBe(gvUser.id);
+    expect(edited.phone).toBe('0900000000');
+    const created = await ql.ok('POST', '/staff', { name: 'Thầy mới', phone: '', userId: gvUser.id, sort: 0, active: true, isTeacher: true, payKind: 'session', payRate: 0 });
+    expect(created.userId).toBeNull();
 
     const gv = new Client(t.app);
     expect((await gv.login('gvan', 'matkhau123')).permissions).toEqual(['class.view', 'attendance.mark']);

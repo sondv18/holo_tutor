@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { BranchDto, BranchInput, CourseDto, CourseInput, RoomDto, RoomInput, StaffDto, StaffInput } from '@tutor/shared';
 import type { Actor, AppContext } from '../core/context.ts';
 import type { Row } from '../db/database.ts';
+import { roleCan } from '@tutor/shared';
 import { badRequest, notFound } from '../core/errors.ts';
 import { uuidv7 } from '../core/ids.ts';
 import { requirePerm } from './perm.ts';
@@ -143,6 +144,12 @@ export function listStaff(ctx: AppContext, actor: Actor): StaffDto[] {
 }
 export function saveStaff(ctx: AppContext, actor: Actor, id: string | null, i: z.infer<typeof StaffInput>): StaffDto {
   requirePerm(actor, 'catalog.manage');
+  // Gắn / gỡ tài khoản đăng nhập là việc của người quản lý tài khoản (users.manage). Người chỉ có catalog.manage
+  // (quản lý) sửa hồ sơ thì giữ nguyên tài khoản đang gắn, kể cả khi giao diện gửi userId rỗng.
+  if (!roleCan(actor.role, 'users.manage')) {
+    const cur = id ? ctx.db.get<{ user_id: string | null }>('SELECT user_id FROM staff WHERE id = ?', id) : undefined;
+    i = { ...i, userId: cur?.user_id ?? null };
+  }
   if (i.userId) {
     if (!ctx.db.get('SELECT 1 FROM users WHERE id = ?', i.userId)) throw badRequest('Tài khoản không tồn tại');
     if (ctx.db.get('SELECT 1 FROM staff WHERE user_id = ? AND id <> ?', i.userId, id ?? '')) throw badRequest('Tài khoản này đã gắn với nhân sự khác');
