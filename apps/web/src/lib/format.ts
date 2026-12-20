@@ -3,9 +3,11 @@ import { getLang } from './i18n.ts';
 
 export const loc = () => (getLang() === 'en' ? 'en-US' : 'vi-VN');
 
-export const fmtNum = (n: number) => new Intl.NumberFormat(loc()).format(n);
+/** -0 (vd. Math.round(-0,4), -0 * x) hoặc số lẻ làm tròn về 0 => 0, để không hiện "-0". */
+const noNegZero = (n: number) => (Object.is(n, -0) || (n < 0 && n > -0.5) ? 0 : n);
+export const fmtNum = (n: number) => new Intl.NumberFormat(loc()).format(noNegZero(n));
 /** Tiền đồng: 70.000 ₫ (lưu số nguyên đồng). */
-export const fmtVnd = (n: number) => new Intl.NumberFormat(loc(), { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(n);
+export const fmtVnd = (n: number) => new Intl.NumberFormat(loc(), { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(noNegZero(n));
 export const fmtUsd = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n < 1 ? 4 : 2 }).format(n);
 export const fmtDateTime = (ms: number | null | undefined) =>
   ms ? new Intl.DateTimeFormat(loc(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(ms) : '';
