@@ -138,6 +138,38 @@ const en: Record<string, string> = {
     'Find a student and see the total owed. Collect payment from the student record ("Collect" button): cash, VietQR transfer or card, with 58/80 mm receipts.',
   'Xuất Excel': 'Export to Excel',
   'Tải danh sách công nợ về máy để gọi nhắc phụ huynh hoặc gửi kế toán.': 'Download the balance list to remind parents or send to your accountant.',
+  // Tour: Thu chi, Tiền công
+  'Thu chi và kiểm két': 'Cash book and till count',
+  'Thu chi': 'Cash book',
+  'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.': 'Daily cash book, other income and expenses, end-of-day till count.',
+  'Sổ quỹ tiền mặt': 'Cash book',
+  'Tiền mặt của phiếu thu học phí và phiếu hoàn phí tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản trong ngày để đối chiếu sao kê.':
+    'Cash from tuition receipts and refunds is recorded automatically. Opening balance comes from the last till count; add income, subtract expenses to get the expected closing balance. The bottom line shows the day\'s transfers to match against your bank statement.',
+  'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.':
+    'Today by default. Pick another day to review its cash book and entries.',
+  'Phiếu thu, phiếu chi khác': 'Other income and expenses',
+  'Ghi các khoản ngoài học phí: bán giáo trình, mặt bằng, điện nước, tài liệu, marketing, ứng lương. Chọn nhóm có sẵn hoặc gõ nhóm khác.':
+    'Record anything besides tuition: textbook sales, rent, utilities, materials, marketing, salary advances. Pick a preset group or type your own.',
+  'Kiểm két cuối ngày': 'End-of-day till count',
+  'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.':
+    'Count the actual cash in the till and enter it; the software shows whether it matches, is over or short against the book. The counted amount becomes the next day\'s opening balance.',
+  'Phiếu thu chi trong ngày': 'Today\'s entries',
+  'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.':
+    'Entries recorded for the day, with who recorded them and the payment method. Delete and re-enter a mistake.',
+  'Tiền công': 'Teacher pay',
+  'Tiền dạy theo buổi đã điểm danh, phí giới thiệu gia sư, lương cứng, thưởng, phạt, tạm ứng, chốt kỳ.':
+    'Teaching pay from attended sessions, tutor referral fees, base salary, bonuses, penalties, advances, closing a period.',
+  'Tiền công từng người': 'Pay per person',
+  'Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng − phí giới thiệu. Tiền dạy tính theo buổi đã điểm danh với đơn giá lúc dạy; lớp gia sư do trung tâm giới thiệu thì trừ phí giới thiệu theo tỷ lệ của lớp. Giáo viên, gia sư chỉ thấy dòng của mình.':
+    'Net pay = teaching pay + base salary + bonuses − penalties − advances − referral fees. Teaching pay counts attended sessions at the rate in effect when taught; for tutoring jobs the center referred, the class referral percentage is deducted. Teachers and tutors only see their own row.',
+  'Chọn kỳ': 'Pick a period',
+  'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.': 'Choose this month, last month or any date range to see pay.',
+  'Điều chỉnh, in, xuất Excel': 'Adjust, print, export',
+  'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ bấm Chốt kỳ: điểm danh, lịch học và các khoản tiền công trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.':
+    'Managers record bonuses, penalties and advances per person. Print the table or download Excel to pay staff. At period end the owner clicks Close period: attendance, schedules and pay items in the period are locked; reopening requires a reason.',
+  'Khoản điều chỉnh trong kỳ': 'Adjustments this period',
+  'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.':
+    'Bonuses, penalties and advances recorded, with date and who recorded them. Can be deleted while the period is open.',
   // Tour: Báo cáo
   'Báo cáo': 'Reports',
   'Thực thu, ghi danh mới, chuyên cần, công nợ; in và xuất Excel.': 'Collections, new enrollments, attendance, balances; print and export to Excel.',

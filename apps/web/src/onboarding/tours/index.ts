@@ -298,6 +298,84 @@ const fees: TourDef = {
   ],
 };
 
+const cash: TourDef = {
+  id: 'cash',
+  title: 'Thu chi và kiểm két',
+  screen: 'Thu chi',
+  summary: 'Sổ quỹ tiền mặt theo ngày, phiếu thu chi khác, kiểm két cuối ngày.',
+  routes: ['/cash'],
+  perms: ['cash.manage'],
+  steps: [
+    {
+      target: 'cash-book',
+      route: '/cash',
+      title: 'Sổ quỹ tiền mặt',
+      body: 'Tiền mặt của phiếu thu học phí và phiếu hoàn phí tự vào sổ. Tồn đầu lấy từ lần kiểm két trước, cộng thu, trừ chi ra tồn cuối dự kiến. Dòng dưới cùng là tiền chuyển khoản trong ngày để đối chiếu sao kê.',
+      side: 'right',
+    },
+    {
+      target: 'cash-day',
+      title: 'Chọn ngày',
+      body: 'Mặc định là hôm nay. Chọn ngày khác để xem lại sổ quỹ và phiếu thu chi của ngày đó.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entry',
+      title: 'Phiếu thu, phiếu chi khác',
+      body: 'Ghi các khoản ngoài học phí: bán giáo trình, mặt bằng, điện nước, tài liệu, marketing, ứng lương. Chọn nhóm có sẵn hoặc gõ nhóm khác.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-count',
+      title: 'Kiểm két cuối ngày',
+      body: 'Đếm tiền mặt thật trong két và nhập vào, phần mềm báo khớp, thừa hay thiếu so với sổ. Số đếm được là tồn đầu của ngày hôm sau.',
+      side: 'bottom',
+    },
+    {
+      target: 'cash-entries',
+      title: 'Phiếu thu chi trong ngày',
+      body: 'Các phiếu đã ghi trong ngày, có người ghi và cách trả. Ghi nhầm thì xóa và ghi lại.',
+      side: 'top',
+    },
+  ],
+};
+
+const payroll: TourDef = {
+  id: 'payroll',
+  title: 'Tiền công',
+  screen: 'Tiền công',
+  summary: 'Tiền dạy theo buổi đã điểm danh, phí giới thiệu gia sư, lương cứng, thưởng, phạt, tạm ứng, chốt kỳ.',
+  routes: ['/payroll'],
+  steps: [
+    {
+      target: 'payroll-table',
+      route: '/payroll',
+      title: 'Tiền công từng người',
+      body: 'Còn nhận = tiền dạy + lương cứng + thưởng − phạt − tạm ứng − phí giới thiệu. Tiền dạy tính theo buổi đã điểm danh với đơn giá lúc dạy; lớp gia sư do trung tâm giới thiệu thì trừ phí giới thiệu theo tỷ lệ của lớp. Giáo viên, gia sư chỉ thấy dòng của mình.',
+      side: 'top',
+    },
+    {
+      target: 'payroll-period',
+      title: 'Chọn kỳ',
+      body: 'Chọn tháng này, tháng trước hoặc khoảng ngày tùy ý để xem tiền công.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-actions',
+      title: 'Điều chỉnh, in, xuất Excel',
+      body: 'Quản lý ghi thưởng, phạt, tạm ứng cho từng người. In bảng hoặc tải Excel để trả lương. Cuối kỳ chủ bấm Chốt kỳ: điểm danh, lịch học và các khoản tiền công trong kỳ không sửa được nữa, muốn sửa phải mở chốt có lý do.',
+      side: 'bottom',
+    },
+    {
+      target: 'payroll-items',
+      optional: true,
+      title: 'Khoản điều chỉnh trong kỳ',
+      body: 'Danh sách thưởng, phạt, tạm ứng đã ghi, có ngày và người ghi. Xóa được khi kỳ chưa chốt.',
+      side: 'top',
+    },
+  ],
+};
+
 const reports: TourDef = {
   id: 'reports',
   title: 'Báo cáo',
@@ -329,18 +407,18 @@ const reports: TourDef = {
   ],
 };
 
-export const TOURS: TourDef[] = [welcome, centerInfo, catalog, staff, classes, students, schedule, attendance, fees, reports];
+export const TOURS: TourDef[] = [welcome, centerInfo, catalog, staff, classes, students, schedule, attendance, fees, cash, payroll, reports];
 
 /**
  * Hành trình đầy đủ theo thứ tự nghiệp vụ lớp học thêm, gia sư: chuẩn bị (thông tin, môn học, phòng) → giáo viên, gia sư
- * → mở lớp → học sinh, ghi danh → lịch học → điểm danh → học phí → báo cáo. Màn không có quyền thì tự bỏ qua
- * (giáo viên / gia sư: Tổng quan → Lịch học → Điểm danh).
+ * → mở lớp → học sinh, ghi danh → lịch học → điểm danh → học phí → thu chi → tiền công → báo cáo. Màn không có quyền thì tự bỏ qua
+ * (giáo viên / gia sư: Tổng quan → Lịch học → Điểm danh → Tiền công).
  */
 export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ chuẩn bị lớp, khai báo gia sư, mở lớp, ghi danh tới điểm danh, thu học phí và xem báo cáo.',
-  tourIds: ['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'reports'],
+  tourIds: ['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'cash', 'payroll', 'reports'],
   autoStartRoles: ['owner'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

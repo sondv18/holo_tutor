@@ -34,14 +34,16 @@ export default function Cash() {
         subtitle={t('Tiền mặt của phiếu thu học phí và phiếu chi hoàn phí tự vào sổ quỹ. Ghi thêm các khoản thu chi khác, cuối ngày kiểm két.')}
         actions={
           <>
-            <Input type="date" value={day ?? b?.day ?? ''} onChange={(e) => setDay(e.target.value || null)} className="w-44!" />
-            <Button variant="outline" onClick={() => setEntry('in')}>
-              <Plus size={16} /> {t('Phiếu thu')}
-            </Button>
-            <Button variant="outline" onClick={() => setEntry('out')}>
-              <Minus size={16} /> {t('Phiếu chi')}
-            </Button>
-            <Button onClick={() => setCount(true)} disabled={!b}>
+            <Input data-tour="cash-day" type="date" value={day ?? b?.day ?? ''} onChange={(e) => setDay(e.target.value || null)} className="w-44!" />
+            <div data-tour="cash-entry" className="flex flex-wrap gap-2">
+              <Button variant="outline" onClick={() => setEntry('in')}>
+                <Plus size={16} /> {t('Phiếu thu')}
+              </Button>
+              <Button variant="outline" onClick={() => setEntry('out')}>
+                <Minus size={16} /> {t('Phiếu chi')}
+              </Button>
+            </div>
+            <Button data-tour="cash-count" onClick={() => setCount(true)} disabled={!b}>
               <Calculator size={16} /> {t('Kiểm két')}
             </Button>
           </>
@@ -51,7 +53,7 @@ export default function Cash() {
         <Loading />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[360px_1fr]">
-          <Card title={t('Sổ quỹ tiền mặt')}>
+          <Card tour="cash-book" title={t('Sổ quỹ tiền mặt')}>
             <dl className="space-y-2 text-sm tabular">
               <Row label={b.openingFrom ? t('Tồn đầu (kiểm két {day})', { day: b.openingFrom }) : t('Tồn đầu')} value={fmtVnd(b.opening)} />
               <Row label={t('Học phí tiền mặt (đã trừ hoàn)')} value={`${b.feeCash < 0 ? '−' : '+'}${fmtVnd(Math.abs(b.feeCash))}`} />
@@ -76,7 +78,7 @@ export default function Cash() {
               {t('Đối chiếu sao kê')}: {t('Chuyển khoản')} {fmtVnd(b.feeTransfer)} · {t('Thẻ')} {fmtVnd(b.feeCard)}
             </div>
           </Card>
-          <Card title={t('Phiếu thu chi trong ngày')}>
+          <Card tour="cash-entries" title={t('Phiếu thu chi trong ngày')}>
             {b.entries.length === 0 ? (
               <p className="text-sm text-slate-500">{t('Chưa có phiếu thu chi nào.')}</p>
             ) : (

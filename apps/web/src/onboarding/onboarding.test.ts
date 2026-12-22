@@ -110,13 +110,13 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   const ids = (v: Viewer) => visibleTours(TOURS, v).map((t) => t.id);
 
   it('giáo viên / gia sư chỉ thấy Chào mừng, Lịch học, Điểm danh; thu ngân thêm học sinh, học phí', () => {
-    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'attendance']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees']);
-    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'attendance', 'fees']);
+    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'attendance', 'payroll']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees', 'cash', 'payroll']);
+    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'attendance', 'fees', 'payroll']);
   });
   it('quản lý không thấy tour cần quyền cài đặt', () => {
     const m = ids(viewer('manager'));
-    expect(m).toEqual(expect.arrayContaining(['catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'reports']));
+    expect(m).toEqual(expect.arrayContaining(['catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'cash', 'payroll', 'reports']));
     expect(m).not.toContain('center-info');
   });
   it('chủ trung tâm thấy tất cả', () => {
@@ -161,11 +161,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tourOf = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ lớp học thêm, gia sư; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('owner'))).toEqual(['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'reports']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'reports']);
-    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'attendance', 'fees']);
-    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees']);
-    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'attendance']);
+    expect(ids(viewer('owner'))).toEqual(['welcome', 'center-info', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'cash', 'payroll', 'reports']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'catalog', 'staff', 'classes', 'students', 'schedule', 'attendance', 'fees', 'cash', 'payroll', 'reports']);
+    expect(ids(viewer('academic'))).toEqual(['welcome', 'classes', 'students', 'schedule', 'attendance', 'fees', 'payroll']);
+    expect(ids(viewer('cashier'))).toEqual(['welcome', 'students', 'schedule', 'fees', 'cash', 'payroll']);
+    expect(ids(viewer('teacher'))).toEqual(['welcome', 'schedule', 'attendance', 'payroll']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'schedule'] }, TOURS, viewer('teacher')).map((x) => x.id)).toEqual(['schedule']);
   });
 
