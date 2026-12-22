@@ -65,6 +65,7 @@ import * as audit from '../app/audit.ts';
 import * as cash from '../app/cash.ts';
 import * as payroll from '../app/payroll.ts';
 import * as reports from '../app/reports.ts';
+import * as ordersExcel from '../app/ordersExcel.ts';
 import * as referrals from '../app/referrals.ts';
 import * as notices from '../app/notices.ts';
 import { reqLang, SESSION_COOKIE } from './app.ts';
@@ -310,6 +311,27 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
     const f = createBackup(ctx.db, backupOptions(ctx.opts.dataDir), 'thu-cong');
     ctx.audit(a, 'backup.create', 'backup', path.basename(f));
     return { ok: true, file: path.basename(f) };
+  });
+  // Excel đơn hàng hằng ngày (phiếu thu học phí trong ngày), cất cạnh bản sao lưu
+  app.get(`${P}/backups/orders-excel`, async (req) => {
+    requirePerm(actorOf(req), 'settings.manage');
+    return { enabled: ordersExcel.ordersExcelEnabled(ctx), keep: ordersExcel.ORDERS_EXCEL_KEEP, items: ordersExcel.listOrdersExcel(ctx) };
+  });
+  app.put(`${P}/backups/orders-excel`, async (req) => {
+    const a = actorOf(req);
+    requirePerm(a, 'settings.manage');
+    const b = z.object({ enabled: z.boolean() }).parse(req.body);
+    ordersExcel.setOrdersExcelEnabled(ctx, b.enabled);
+    ctx.audit(a, 'backup.orders_excel', 'setting', 'backupOrdersExcel', { enabled: b.enabled });
+    return { enabled: b.enabled };
+  });
+  app.get(`${P}/backups/orders-excel/:name/download`, async (req, reply) => {
+    requirePerm(actorOf(req), 'settings.manage');
+    const name = z.object({ name: z.string().max(80) }).parse(req.params).name;
+    return reply
+      .header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      .header('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(name)}`)
+      .send(ordersExcel.readOrdersExcel(ctx, name));
   });
 
   // ---------- thu chi, sổ quỹ, kiểm két

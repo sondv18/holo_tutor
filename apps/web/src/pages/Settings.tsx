@@ -12,6 +12,7 @@ import { LegalSummary } from '../components/Terms.tsx';
 import { fmtDateTime, fmtNum } from '../lib/format.ts';
 import { Button, Card, Field, Input, Loading, PageHeader, Select, Tabs } from '../components/ui.tsx';
 import { OnboardingSettingsCard } from '../onboarding/index.ts';
+import { OrdersExcel } from '../components/OrdersExcel.tsx';
 
 type Tab = 'shop' | 'backup' | 'appearance' | 'account';
 const ALIAS: Record<string, Tab> = { about: 'account' };
@@ -34,7 +35,12 @@ export default function Settings() {
       <PageHeader title={t('Cài đặt')} />
       <Tabs value={tab} onChange={setTab} items={items} />
       {tab === 'shop' && <Shop />}
-      {tab === 'backup' && <Backups />}
+      {tab === 'backup' && (
+        <div className="space-y-4">
+          <Backups />
+          <OrdersExcel />
+        </div>
+      )}
       {tab === 'appearance' && <Appearance />}
       {tab === 'account' && (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
