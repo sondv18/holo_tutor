@@ -1005,4 +1005,7 @@ export const EN: Record<string, string> = {
   'Tải về': 'Download',
   'Tên file không hợp lệ': 'Invalid file name',
   'Sau mỗi ngày, tự lưu file Excel các phiếu thu, phiếu hoàn và khoản phí của ngày đó vào thư mục excel cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.': 'After each day, an Excel file of that day\'s receipts, refunds and fee charges is saved in the excel folder next to the backups. The latest {n} files are kept. It opens in Excel or Google Sheets without this software.',
+  'Có phiên bản mới {v}.': 'Version {v} is available.',
+  'Xem và tải về': 'View and download',
+  'Ẩn thông báo phiên bản này': 'Hide this version notice',
 };
