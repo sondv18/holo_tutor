@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Thẻ Excel đơn hàng hằng ngày trong Cài đặt > Sao lưu: công tắc (mặc định bật), danh sách file, tải về.
+// Thẻ Excel phiếu thu hằng ngày trong Cài đặt > Sao lưu: công tắc (mặc định bật), danh sách file, tải về.
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { api, download, errMsg } from '../lib/api.ts';
@@ -16,7 +16,7 @@ export function OrdersExcel() {
   const save = async (on: boolean) => {
     try {
       await api.put('/backups/orders-excel', { enabled: on });
-      toast(on ? t('Đã bật xuất Excel đơn hàng hằng ngày') : t('Đã tắt xuất Excel đơn hàng hằng ngày'));
+      toast(on ? t('Đã bật xuất Excel phiếu thu hằng ngày') : t('Đã tắt xuất Excel phiếu thu hằng ngày'));
       void qc.invalidateQueries({ queryKey: ['orders-excel'] });
     } catch (e) {
       toast(errMsg(e), 'error');
@@ -24,15 +24,15 @@ export function OrdersExcel() {
   };
   const d = q.data;
   return (
-    <Card title={t('Excel đơn hàng hằng ngày')}>
+    <Card title={t('Excel phiếu thu hằng ngày')}>
       {!d ? (
         <Loading />
       ) : (
         <div className="space-y-3 text-sm" data-orders-excel>
           <div className="flex items-start gap-3">
-            <Switch checked={d.enabled} onChange={(v) => void save(v)} label={t('Xuất Excel danh sách đơn hàng mỗi ngày')} />
+            <Switch checked={d.enabled} onChange={(v) => void save(v)} label={t('Xuất Excel danh sách phiếu thu mỗi ngày')} />
             <div>
-              <div className="font-medium">{t('Xuất Excel danh sách đơn hàng mỗi ngày')}</div>
+              <div className="font-medium">{t('Xuất Excel danh sách phiếu thu mỗi ngày')}</div>
               <p className="text-slate-500">{t(
                   'Sau mỗi ngày, tự lưu file Excel các phiếu thu, phiếu hoàn và khoản phí của ngày đó vào thư mục excel cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.',
                   { n: d.keep },

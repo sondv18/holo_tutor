@@ -996,11 +996,11 @@ export const EN: Record<string, string> = {
   // Module Hướng dẫn
   'Hướng dẫn': 'Guide',
 
-  // Excel đơn hàng hằng ngày
-  'Đã bật xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned on',
-  'Đã tắt xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned off',
-  'Excel đơn hàng hằng ngày': 'Daily order Excel',
-  'Xuất Excel danh sách đơn hàng mỗi ngày': 'Export the order list to Excel every day',
+  // Excel phiếu thu hằng ngày
+  'Đã bật xuất Excel phiếu thu hằng ngày': 'Daily receipt Excel export turned on',
+  'Đã tắt xuất Excel phiếu thu hằng ngày': 'Daily receipt Excel export turned off',
+  'Excel phiếu thu hằng ngày': 'Daily receipt Excel',
+  'Xuất Excel danh sách phiếu thu mỗi ngày': 'Export the receipt list to Excel every day',
   'Chưa có file nào. File của một ngày được tạo sau khi ngày đó kết thúc (ngày không có đơn thì không tạo file).': 'No files yet. A day\'s file is created after that day ends (no file is created for a day without orders).',
   'Tải về': 'Download',
   'Tên file không hợp lệ': 'Invalid file name',
