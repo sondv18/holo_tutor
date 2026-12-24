@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { addDays } from '@tutor/shared';
 import { api } from '../lib/api.ts';
-import { t } from '../lib/i18n.ts';
+import { t, viDates } from '../lib/i18n.ts';
 import { fmtDateTime, todayIso } from '../lib/format.ts';
 import { Card, Field, Input, Loading, PageHeader, Select } from '../components/ui.tsx';
 
@@ -42,7 +42,7 @@ const GROUPS: [string, string][] = [
 const metaText = (m: unknown): string => {
   if (!m || typeof m !== 'object') return m ? String(m) : '';
   return Object.entries(m as Record<string, unknown>)
-    .map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`)
+    .map(([k, v]) => `${k}: ${viDates(typeof v === 'object' ? JSON.stringify(v) : String(v))}`)
     .join(' · ');
 };
 
