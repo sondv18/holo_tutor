@@ -1,6 +1,6 @@
 {
   "name": "holo-tutor",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "description": "HOLO Tutor - quản lý lớp học thêm, gia sư: lớp nhóm, gia sư 1-1, điểm danh, học phí theo buổi / tháng, phí giới thiệu gia sư; chạy trên máy hoặc trên VPS",
