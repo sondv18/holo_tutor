@@ -1,6 +1,6 @@
 ﻿; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Tutor - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.8 /DSRCDIR=..\release\TutorHoloAI /DOUTFILE=..\release\TutorHoloAI-0.1.8-Setup.exe TutorHoloAI.nsi
+; Build: makensis /DVERSION=0.1.9 /DSRCDIR=..\release\TutorHoloAI /DOUTFILE=..\release\TutorHoloAI-0.1.9-Setup.exe TutorHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
